@@ -1,51 +1,74 @@
 'use strict';
 
-// Правильная пара для проверки (вместо сервера)
-const VALID_CREDENTIALS = { email: 'student@example.com', password: 'Passw0rd' };
+const VALID_EMAIL = 'student@example.com';
+const VALID_PASSWORD = 'Passw0rd';
 const STORAGE_KEY = 'auth-session';
 const LAST_LOGIN_KEY = 'auth-last-login';
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validateEmail(value) {
   const email = value.trim();
-  if (!email) return 'Введите электронную почту';
-  if (!EMAIL_RE.test(email)) return 'Почта должна быть в формате name@example.com';
+  if (!email) {
+    return 'Введите электронную почту';
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return 'Почта должна быть в формате name@example.com';
+  }
   return '';
 }
 
 function validatePassword(value) {
-  if (!value) return 'Введите пароль';
-  if (value.length < 8) return 'Пароль должен быть не короче 8 символов';
-  if (!/[a-zA-Zа-яА-ЯеЕ]/.test(value)) return 'Пароль должен содержать хотя бы одну букву';
-  if (!/\d/.test(value)) return 'Пароль должен содержать хотя бы одну цифру';
+  if (!value) {
+    return 'Введите пароль';
+  }
+  if (value.length < 8) {
+    return 'Пароль должен быть не короче 8 символов';
+  }
+  if (!/[a-zA-Zа-яА-Я]/.test(value)) {
+    return 'Пароль должен содержать хотя бы одну букву';
+  }
+  if (!/\d/.test(value)) {
+    return 'Пароль должен содержать хотя бы одну цифру';
+  }
   return '';
 }
 
 function checkCredentials(email, password) {
-  return (
-    email.trim().toLowerCase() === VALID_CREDENTIALS.email && password === VALID_CREDENTIALS.password
-  );
+  if (email.trim().toLowerCase() === VALID_EMAIL && password === VALID_PASSWORD) {
+    return true;
+  }
+  return false;
 }
 
-// Пароль никуда не сохраняется. Если галочка стоит – localStorage, иначе sessionStorage.
+// Пароль не сохраняется. Галочка – localStorage, без нее – sessionStorage.
 function saveSession(email, remember) {
   const session = {
     email: email.trim().toLowerCase(),
     loggedInAt: new Date().toISOString(),
-    remember,
+    remember: remember,
   };
-  const storage = remember ? localStorage : sessionStorage;
-  storage.setItem(STORAGE_KEY, JSON.stringify(session));
+  if (remember) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+  } else {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+  }
   localStorage.setItem(LAST_LOGIN_KEY, session.email);
   return session;
 }
 
 function loadSession() {
-  const raw = localStorage.getItem(STORAGE_KEY) ?? sessionStorage.getItem(STORAGE_KEY);
-  if (!raw) return null;
+  let raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) {
+    raw = sessionStorage.getItem(STORAGE_KEY);
+  }
+  if (!raw) {
+    return null;
+  }
   try {
     const data = JSON.parse(raw);
-    return typeof data.email === 'string' ? data : null;
+    if (data && data.email) {
+      return data;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -68,30 +91,31 @@ const welcomeLogin = document.getElementById('welcome-login');
 const welcomeInfo = document.getElementById('welcome-info');
 const welcomeTitle = document.getElementById('welcome-title');
 const togglePasswordBtn = document.getElementById('toggle-password');
+const logoutBtn = document.getElementById('logout');
 
-const validators = { email: validateEmail, password: validatePassword };
-
-const setStatus = (text, type = '') => {
+function setStatus(text, type) {
   statusEl.textContent = text;
-  statusEl.className = `status${type ? ` status--${type}` : ''}`;
-};
-
-const shake = (el) => {
-  el.classList.remove('shake');
-  void el.offsetWidth;
-  el.classList.add('shake');
-};
-
-function showFieldError(input, message) {
-  const errorEl = document.getElementById(`${input.id}-error`);
-  errorEl.textContent = message;
-  input.setAttribute('aria-invalid', message ? 'true' : 'false');
+  if (type) {
+    statusEl.className = 'status status--' + type;
+  } else {
+    statusEl.className = 'status';
+  }
 }
 
-function validateField(input) {
-  const message = validators[input.name](input.value);
-  showFieldError(input, message);
-  return message === '';
+function shake(el) {
+  el.classList.remove('shake');
+  el.getBoundingClientRect();
+  el.classList.add('shake');
+}
+
+function showFieldError(input, message) {
+  const errorEl = document.getElementById(input.id + '-error');
+  errorEl.textContent = message;
+  if (message) {
+    input.setAttribute('aria-invalid', 'true');
+  } else {
+    input.setAttribute('aria-invalid', 'false');
+  }
 }
 
 function showWelcome(session) {
@@ -99,9 +123,12 @@ function showWelcome(session) {
   welcomeCard.hidden = false;
   welcomeLogin.textContent = session.email;
   const date = new Date(session.loggedInAt).toLocaleString('ru-RU');
-  welcomeInfo.textContent = session.remember
-    ? `Сессия сохранена (вход: ${date}). Останется после закрытия браузера.`
-    : `Вход: ${date}. Сессия закончится, когда закроете вкладку.`;
+  if (session.remember) {
+    welcomeInfo.textContent =
+      'Сессия сохранена (вход: ' + date + '). Останется после закрытия браузера.';
+  } else {
+    welcomeInfo.textContent = 'Вход: ' + date + '. Сессия закончится, когда закроете вкладку.';
+  }
   welcomeTitle.focus();
 }
 
@@ -109,35 +136,68 @@ function showLogin() {
   welcomeCard.hidden = true;
   loginCard.hidden = false;
   form.reset();
-  emailInput.value = localStorage.getItem(LAST_LOGIN_KEY) ?? '';
-  [emailInput, passwordInput].forEach((input) => showFieldError(input, ''));
-  setStatus('');
+  const lastLogin = localStorage.getItem(LAST_LOGIN_KEY);
+  if (lastLogin) {
+    emailInput.value = lastLogin;
+  }
+  showFieldError(emailInput, '');
+  showFieldError(passwordInput, '');
+  setStatus('', '');
 }
 
-[emailInput, passwordInput].forEach((input) => {
-  input.addEventListener('blur', () => input.value && validateField(input));
-  input.addEventListener('input', () => {
-    if (input.getAttribute('aria-invalid') === 'true') validateField(input);
-  });
+emailInput.addEventListener('blur', () => {
+  if (emailInput.value) {
+    showFieldError(emailInput, validateEmail(emailInput.value));
+  }
+});
+emailInput.addEventListener('input', () => {
+  if (emailInput.getAttribute('aria-invalid') === 'true') {
+    showFieldError(emailInput, validateEmail(emailInput.value));
+  }
+});
+
+passwordInput.addEventListener('blur', () => {
+  if (passwordInput.value) {
+    showFieldError(passwordInput, validatePassword(passwordInput.value));
+  }
+});
+passwordInput.addEventListener('input', () => {
+  if (passwordInput.getAttribute('aria-invalid') === 'true') {
+    showFieldError(passwordInput, validatePassword(passwordInput.value));
+  }
 });
 
 togglePasswordBtn.addEventListener('click', () => {
-  const visible = passwordInput.type === 'password';
-  passwordInput.type = visible ? 'text' : 'password';
-  togglePasswordBtn.setAttribute('aria-pressed', String(visible));
-  togglePasswordBtn.setAttribute('aria-label', visible ? 'Скрыть пароль' : 'Показать пароль');
-  togglePasswordBtn.textContent = visible ? 'скрыть' : 'показать';
+  if (passwordInput.type === 'password') {
+    passwordInput.type = 'text';
+    togglePasswordBtn.setAttribute('aria-pressed', 'true');
+    togglePasswordBtn.setAttribute('aria-label', 'Скрыть пароль');
+    togglePasswordBtn.textContent = 'скрыть';
+  } else {
+    passwordInput.type = 'password';
+    togglePasswordBtn.setAttribute('aria-pressed', 'false');
+    togglePasswordBtn.setAttribute('aria-label', 'Показать пароль');
+    togglePasswordBtn.textContent = 'показать';
+  }
 });
 
 form.addEventListener('submit', function handleSubmit(event) {
   event.preventDefault();
-  setStatus('');
+  setStatus('', '');
 
-  const results = [emailInput, passwordInput].map(validateField);
-  if (results.includes(false)) {
-    const firstInvalid = form.querySelector('[aria-invalid="true"]');
-    shake(firstInvalid);
-    firstInvalid.focus();
+  const emailError = validateEmail(emailInput.value);
+  const passwordError = validatePassword(passwordInput.value);
+  showFieldError(emailInput, emailError);
+  showFieldError(passwordInput, passwordError);
+
+  if (emailError || passwordError) {
+    if (emailError) {
+      shake(emailInput);
+      emailInput.focus();
+    } else {
+      shake(passwordInput);
+      passwordInput.focus();
+    }
     setStatus('Исправьте ошибки в форме', 'error');
     return;
   }
@@ -147,7 +207,7 @@ form.addEventListener('submit', function handleSubmit(event) {
   submitBtn.querySelector('.btn__text').textContent = 'Входим...';
 
   // Имитация запроса к серверу
-  setTimeout(() => {
+  setTimeout(function () {
     submitBtn.disabled = false;
     submitBtn.classList.remove('btn--loading');
     submitBtn.querySelector('.btn__text').textContent = 'Войти';
@@ -165,17 +225,18 @@ form.addEventListener('submit', function handleSubmit(event) {
   }, 800);
 });
 
-document.getElementById('logout').addEventListener('click', () => {
+logoutBtn.addEventListener('click', () => {
   clearSession();
   showLogin();
   emailInput.focus();
 });
 
-document.querySelectorAll('[data-provider]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    setStatus(`Вход через ${btn.dataset.provider} пока не сделан`, 'error');
+const socialButtons = document.querySelectorAll('[data-provider]');
+for (let i = 0; i < socialButtons.length; i++) {
+  socialButtons[i].addEventListener('click', () => {
+    setStatus('Вход через ' + socialButtons[i].dataset.provider + ' пока не сделан', 'error');
   });
-});
+}
 
 const existingSession = loadSession();
 if (existingSession) {
