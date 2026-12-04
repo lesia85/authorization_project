@@ -2,6 +2,6 @@
 
 Обычные HTML, CSS и JS, без сборки. Можно просто открыть `index.html` в браузере или запустить `python3 -m http.server 8080` в этой папке.
 
-Тестовый вход: `student@example.com` / `Passw0rd`.
+Для проверки подходит пара `student@example.com` / `Passw0rd`.
 
 Больше про запуск и ответы на вопросы из задания есть в [общем README](../README.md).
