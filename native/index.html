@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Форма авторизации, нативная версия" />
+    <title>Вход</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к форме входа</a>
+
+    <div class="page">
+      <header class="header">
+        <a class="logo" href="#">Сквозной проект</a>
+        <nav aria-label="Навигация">
+          <ul class="nav">
+            <li><a class="nav__link" href="#main" aria-current="page">Вход</a></li>
+            <li><a class="nav__link" href="#help">Помощь</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="main" id="main" tabindex="-1">
+        <section class="card" id="login-card" aria-labelledby="login-title">
+          <h1 class="card__title" id="login-title">Вход в аккаунт</h1>
+          <p class="card__subtitle">Войдите через соцсеть или по почте и паролю</p>
+
+          <div class="social" role="group" aria-label="Войти через социальные сети">
+            <button class="btn btn--social" type="button" data-provider="Google">Google</button>
+            <button class="btn btn--social" type="button" data-provider="VK">ВКонтакте</button>
+            <button class="btn btn--social" type="button" data-provider="GitHub">GitHub</button>
+          </div>
+
+          <p class="divider"><span>или</span></p>
+
+          <form class="form" id="login-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="email">Электронная почта</label>
+              <input
+                class="field__input"
+                id="email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="username"
+                placeholder="name@example.com"
+                required
+                aria-describedby="email-error"
+              />
+              <p class="field__error" id="email-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="password">Пароль</label>
+              <div class="field__row">
+                <input
+                  class="field__input"
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  minlength="8"
+                  required
+                  aria-describedby="password-hint password-error"
+                />
+                <button
+                  class="btn btn--icon"
+                  id="toggle-password"
+                  type="button"
+                  aria-label="Показать пароль"
+                  aria-pressed="false"
+                  aria-controls="password"
+                >
+                  показать
+                </button>
+              </div>
+              <p class="field__hint" id="password-hint">
+                Минимум 8 символов, хотя бы одна буква и одна цифра
+              </p>
+              <p class="field__error" id="password-error" aria-live="polite"></p>
+            </div>
+
+            <div class="checkbox">
+              <input class="checkbox__input" id="remember" name="remember" type="checkbox" />
+              <label class="checkbox__label" for="remember">Сохранять сессию</label>
+            </div>
+
+            <button class="btn btn--primary" id="submit" type="submit">
+              <span class="btn__spinner" aria-hidden="true"></span>
+              <span class="btn__text">Войти</span>
+            </button>
+
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="card" id="welcome-card" aria-labelledby="welcome-title" hidden>
+          <h1 class="card__title" id="welcome-title" tabindex="-1">Добро пожаловать!</h1>
+          <p class="card__subtitle">Вы вошли как <strong id="welcome-login"></strong></p>
+          <p class="card__text" id="welcome-info"></p>
+          <button class="btn btn--primary" id="logout" type="button">Выйти</button>
+        </section>
+
+        <aside class="help" id="help" aria-labelledby="help-title">
+          <h2 class="help__title" id="help-title">Тестовые данные</h2>
+          <p>Почта: <code>student@example.com</code>, пароль: <code>Passw0rd</code></p>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <p>2026, сквозной проект, форма авторизации</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
