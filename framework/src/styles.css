@@ -8,16 +8,16 @@
 }
 
 :root {
-  --color-bg: #f1eef7;
+  --color-bg: #cbbeea;
   --color-card: #ffffff;
   --color-field: #ede9fe;
   --color-field-hover: #ddd6fe;
   --color-border: #d4cde8;
   --color-text: #000000;
-  --color-muted: #5a5470;
+  --color-muted: #4a4460;
   --color-primary: #6d28d9;
   --color-primary-dark: #5b21b6;
-  --color-link: #6d28d9;
+  --color-link: #5b21b6;
   --color-primary-soft: rgb(109 40 217 / 0.2);
   --color-error: #c62828;
   --color-success: #1b7f3b;
@@ -90,22 +90,8 @@ button {
   display: grid;
   grid-template-rows: auto 1fr auto;
   min-height: 100vh;
-}
-
-.skip-link {
-  position: absolute;
-  left: 8px;
-  top: -56px;
-  z-index: 10;
-  padding: 10px 14px;
-  background: var(--color-card);
-  border-radius: var(--radius-field);
-  box-shadow: 0 2px 12px rgb(0 0 0 / 0.2);
-  transition: top 0.2s ease;
-}
-
-.skip-link:focus {
-  top: 8px;
+  position: relative;
+  z-index: 1;
 }
 
 .header,
@@ -152,10 +138,6 @@ button {
   justify-content: center;
   gap: 16px;
   padding: 8px 12px 32px;
-}
-
-.main:focus {
-  outline: none;
 }
 
 /* карточка с формой и приветствием */
@@ -550,6 +532,58 @@ a.btn--primary {
   }
 }
 
+/* снежинки и падающий подарок, они только украшают фон */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -32px;
+  color: #ffffff;
+  text-shadow:
+    0 0 1px rgb(90 60 140 / 0.45),
+    0 1px 2px rgb(90 60 140 / 0.3),
+    0 0 6px rgb(255 255 255 / 0.85);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.gift {
+  position: fixed;
+  top: -80px;
+  z-index: 0;
+  pointer-events: none;
+  font-size: 3rem;
+  line-height: 1;
+  animation: gift-fall 2.8s ease-in forwards;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes gift-fall {
+  from {
+    transform: translateY(0) rotate(-12deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh) rotate(18deg);
+    opacity: 0.85;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -557,5 +591,10 @@ a.btn--primary {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .sky,
+  .gift {
+    display: none;
   }
 }

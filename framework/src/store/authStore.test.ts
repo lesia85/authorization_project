@@ -13,12 +13,12 @@ beforeEach(() => {
 
 describe('authStore', () => {
   it('login создает сессию, logout ее чистит', async () => {
-    const ok = await useAuthStore.getState().login('Student@example.com', 'Passw0rd', true);
+    const ok = await useAuthStore.getState().login('Email@example.com', 'L0Litspassv0rd', true);
     expect(ok).toBe(true);
     const session = useAuthStore.getState().session;
     expect(session).not.toBeNull();
     if (session) {
-      expect(session.email).toBe('student@example.com');
+      expect(session.email).toBe('email@example.com');
       expect(session.remember).toBe(true);
     }
     useAuthStore.getState().logout();
@@ -26,7 +26,7 @@ describe('authStore', () => {
   });
 
   it('неверные данные не создают сессию', async () => {
-    const ok = await useAuthStore.getState().login('x@y.ru', 'Passw0rd', false);
+    const ok = await useAuthStore.getState().login('x@y.ru', 'L0Litspassv0rd', false);
     expect(ok).toBe(false);
     expect(useAuthStore.getState().session).toBeNull();
     expect(useAuthStore.getState().noticeType).toBe('error');

@@ -4,11 +4,11 @@ import { checkCredentials } from './auth';
 
 describe('checkCredentials', () => {
   it('принимает верную пару', () => {
-    expect(checkCredentials(' Student@Example.COM ', 'Passw0rd')).toBe(true);
+    expect(checkCredentials(' Email@Example.COM ', 'L0Litspassv0rd')).toBe(true);
   });
 
   it('отклоняет неверный пароль или почту', () => {
-    expect(checkCredentials('student@example.com', 'passw0rd')).toBe(false);
-    expect(checkCredentials('other@example.com', 'Passw0rd')).toBe(false);
+    expect(checkCredentials('email@example.com', 'l0litspassv0rd')).toBe(false);
+    expect(checkCredentials('other@example.com', 'L0Litspassv0rd')).toBe(false);
   });
 });

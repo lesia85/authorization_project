@@ -9,7 +9,7 @@ describe('validateEmail', () => {
   });
 
   it('принимает нормальную почту', () => {
-    expect(validateEmail('  student@example.com ')).toBe('');
+    expect(validateEmail('  email@example.com ')).toBe('');
   });
 });
 
@@ -19,6 +19,6 @@ describe('validatePassword', () => {
     expect(validatePassword('Abc1234')).toMatch(/не короче 8/);
     expect(validatePassword('12345678')).toMatch(/букву/);
     expect(validatePassword('abcdefgh')).toMatch(/цифру/);
-    expect(validatePassword('Passw0rd')).toBe('');
+    expect(validatePassword('L0Litspassv0rd')).toBe('');
   });
 });

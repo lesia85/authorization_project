@@ -1,5 +1,5 @@
 // шапка с ссылками вход и помощь
-export function Header() {
+export function Header(props: { onHelpClick: () => void }) {
   return (
     <header className="header">
       <nav aria-label="Навигация">
@@ -10,7 +10,13 @@ export function Header() {
             </a>
           </li>
           <li>
-            <a className="nav__link" href="#help">
+            <a
+              className="nav__link"
+              href="#help"
+              onClick={() => {
+                props.onHelpClick();
+              }}
+            >
               Помощь
             </a>
           </li>

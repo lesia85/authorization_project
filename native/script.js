@@ -3,8 +3,8 @@
 // логика формы входа на чистом javascript
 
 // тестовая пара вместо сервера и ключи для хранилища браузера
-var VALID_EMAIL = 'student@example.com';
-var VALID_PASSWORD = 'Passw0rd';
+var VALID_EMAIL = 'email@example.com';
+var VALID_PASSWORD = 'L0Litspassv0rd';
 var STORAGE_KEY = 'auth-session';
 var LAST_LOGIN_KEY = 'auth-last-login';
 
@@ -301,4 +301,74 @@ if (existingSession) {
   showWelcome(existingSession);
 } else {
   showLogin();
+}
+
+// снежинки на фоне и подарок при нажатии на помощь
+function prefersLessMotion() {
+  // matchMedia проверяет, включил ли человек в системе меньше анимации
+  if (typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function addSnow() {
+  if (prefersLessMotion()) {
+    return;
+  }
+
+  // createElement собирает слой со снежинками отдельно от формы, чтобы не менять разметку карточки
+  var sky = document.createElement('div');
+  sky.className = 'sky';
+  sky.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(sky);
+
+  var count = 20;
+  var i;
+  for (i = 0; i < count; i++) {
+    var flake = document.createElement('span');
+    flake.className = 'snowflake';
+    flake.textContent = '❄';
+    // Math.random задает разные места, размеры и скорость, чтобы снег не выглядел одинаково
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.fontSize = 10 + Math.random() * 14 + 'px';
+    flake.style.opacity = String(0.45 + Math.random() * 0.5);
+    flake.style.animationDuration = 8 + Math.random() * 10 + 's';
+    // отрицательная задержка сразу ставит снежинку в середине пути, иначе сначала фон пустой
+    flake.style.animationDelay = -(Math.random() * 10) + 's';
+    sky.appendChild(flake);
+  }
+}
+
+function dropGift() {
+  if (prefersLessMotion()) {
+    return;
+  }
+
+  var oldGift = document.querySelector('.gift');
+  if (oldGift) {
+    oldGift.remove();
+  }
+
+  var gift = document.createElement('div');
+  gift.className = 'gift';
+  gift.setAttribute('aria-hidden', 'true');
+  gift.textContent = '🎁';
+  // Math.random выбирает горизонталь, чтобы подарок падал не всегда в одном месте
+  gift.style.left = 15 + Math.random() * 70 + '%';
+  document.body.appendChild(gift);
+
+  // animationend срабатывает, когда подарок долетел, после этого элемент убирается
+  gift.addEventListener('animationend', function () {
+    gift.remove();
+  });
+}
+
+addSnow();
+
+var helpLink = document.querySelector('a[href="#help"]');
+if (helpLink) {
+  helpLink.addEventListener('click', function () {
+    dropGift();
+  });
 }

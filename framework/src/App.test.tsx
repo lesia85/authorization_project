@@ -24,7 +24,7 @@ describe('форма авторизации', () => {
 
   it('сообщает о неверных данных', async () => {
     const { user } = renderApp();
-    await user.type(screen.getByLabelText('Электронная почта'), 'student@example.com');
+    await user.type(screen.getByLabelText('Электронная почта'), 'email@example.com');
     await user.type(screen.getByLabelText('Пароль'), 'WrongPass1');
     await user.click(screen.getByRole('button', { name: 'Войти' }));
     expect(await screen.findByText('Неверная почта или пароль')).toBeInTheDocument();
@@ -33,8 +33,8 @@ describe('форма авторизации', () => {
   it('входит с верными данными и выходит обратно', async () => {
     const { user } = renderApp();
     await user.click(screen.getByRole('checkbox', { name: 'Сохранять сессию' }));
-    await user.type(screen.getByLabelText('Электронная почта'), 'student@example.com');
-    await user.type(screen.getByLabelText('Пароль'), 'Passw0rd');
+    await user.type(screen.getByLabelText('Электронная почта'), 'email@example.com');
+    await user.type(screen.getByLabelText('Пароль'), 'L0Litspassv0rd');
     await user.click(screen.getByRole('button', { name: 'Войти' }));
     expect(await screen.findByRole('heading', { name: 'Добро пожаловать!' })).toBeInTheDocument();
     expect(localStorage.getItem('auth-session')).not.toBeNull();
@@ -64,5 +64,19 @@ describe('роутинг', () => {
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: 'Добро пожаловать!' })).toBeInTheDocument();
     });
+  });
+});
+
+describe('снежинки и подарок', () => {
+  it('рисует снежинки на фоне', () => {
+    renderApp();
+    expect(document.querySelector('.sky')).not.toBeNull();
+    expect(document.querySelectorAll('.snowflake').length).toBe(20);
+  });
+
+  it('показывает подарок после нажатия на помощь', async () => {
+    const { user } = renderApp();
+    await user.click(screen.getByRole('link', { name: 'Помощь' }));
+    expect(document.querySelector('.gift')).not.toBeNull();
   });
 });

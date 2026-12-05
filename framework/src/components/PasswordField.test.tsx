@@ -10,7 +10,7 @@ describe('PasswordField', () => {
     // render рисует компонент, screen ищет поле и кнопку по подписи
     render(
       <PasswordField
-        value="Passw0rd"
+        value="L0Litspassv0rd"
         error=""
         shaking={false}
         onChange={empty}

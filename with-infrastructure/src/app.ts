@@ -1,5 +1,6 @@
 // логика формы входа на typescript, сбор элементов и обработчики событий
 import { checkCredentials, delay } from './auth';
+import { initEffects } from './effects';
 import { clearSession, getLastLogin, loadSession, saveSession } from './storage';
 import type { Session } from './types';
 import { validateEmail, validatePassword } from './validation';
@@ -220,4 +221,6 @@ export function initApp(): void {
   } else {
     showLogin();
   }
+
+  initEffects();
 }

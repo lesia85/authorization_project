@@ -47,7 +47,7 @@ describe('форма', () => {
   });
 
   it('пишет про неверные данные', async () => {
-    (byId('email') as HTMLInputElement).value = 'student@example.com';
+    (byId('email') as HTMLInputElement).value = 'email@example.com';
     (byId('password') as HTMLInputElement).value = 'WrongPass1';
     await submit();
     expect(byId('status').textContent).toBe('Неверная почта или пароль');
@@ -55,18 +55,18 @@ describe('форма', () => {
   });
 
   it('входит, сохраняет сессию и выходит обратно', async () => {
-    (byId('email') as HTMLInputElement).value = 'student@example.com';
-    (byId('password') as HTMLInputElement).value = 'Passw0rd';
+    (byId('email') as HTMLInputElement).value = 'email@example.com';
+    (byId('password') as HTMLInputElement).value = 'L0Litspassv0rd';
     (byId('remember') as HTMLInputElement).checked = true;
     await submit();
     expect(byId('welcome-card').hidden).toBe(false);
-    expect(byId('welcome-login').textContent).toBe('student@example.com');
+    expect(byId('welcome-login').textContent).toBe('email@example.com');
     expect(localStorage.getItem('auth-session')).not.toBeNull();
 
     byId('logout').click();
     expect(byId('login-card').hidden).toBe(false);
     expect(localStorage.getItem('auth-session')).toBeNull();
-    expect((byId('email') as HTMLInputElement).value).toBe('student@example.com');
+    expect((byId('email') as HTMLInputElement).value).toBe('email@example.com');
   });
 
   it('кнопка показа пароля переключает тип поля', () => {
@@ -74,5 +74,21 @@ describe('форма', () => {
     expect((byId('password') as HTMLInputElement).type).toBe('text');
     byId('toggle-password').click();
     expect((byId('password') as HTMLInputElement).type).toBe('password');
+  });
+});
+
+describe('снежинки и подарок', () => {
+  it('рисует снежинки на фоне', () => {
+    expect(document.querySelector('.sky')).not.toBeNull();
+    expect(document.querySelectorAll('.snowflake').length).toBe(20);
+  });
+
+  it('показывает подарок после нажатия на помощь', () => {
+    const link = document.querySelector('a[href="#help"]');
+    if (!(link instanceof HTMLAnchorElement)) {
+      throw new Error('ссылка помощь не найдена');
+    }
+    link.click();
+    expect(document.querySelector('.gift')).not.toBeNull();
   });
 });
