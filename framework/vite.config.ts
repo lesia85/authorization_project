@@ -4,7 +4,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
-  server: { port: 5173, open: false },
+  // адрес 127.0.0.1 вместо localhost, чтобы браузер точно нашел сервер, open сам открывает страницу
+  server: { host: '127.0.0.1', port: 5173, open: true },
   build: { outDir: 'dist', sourcemap: true },
   // блок test говорит vitest, как запускать проверки
   test: {
