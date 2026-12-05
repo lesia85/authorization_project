@@ -599,12 +599,16 @@ a.btn--primary {
 
 .gift {
   position: fixed;
-  top: -80px;
+  top: -260px;
   z-index: 0;
   pointer-events: none;
-  font-size: 3rem;
-  line-height: 1;
   animation: gift-fall 2.8s ease-in forwards;
+}
+
+.gift img {
+  display: block;
+  width: 180px;
+  height: auto;
 }
 
 @keyframes snow-fall {

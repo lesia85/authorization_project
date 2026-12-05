@@ -48,7 +48,12 @@ export function dropGift(): void {
   const gift = document.createElement('div');
   gift.className = 'gift';
   gift.setAttribute('aria-hidden', 'true');
-  gift.textContent = '🎁';
+  const img = document.createElement('img');
+  // BASE_URL учитывает базовый путь сборки, чтобы картинка открывалась и не из корня сайта
+  img.src = import.meta.env.BASE_URL + 'gift.png';
+  img.alt = '';
+  img.setAttribute('aria-hidden', 'true');
+  gift.appendChild(img);
   // Math.random выбирает горизонталь, чтобы подарок падал не всегда в одном месте
   gift.style.left = String(15 + Math.random() * 70) + '%';
   document.body.appendChild(gift);

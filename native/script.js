@@ -353,7 +353,11 @@ function dropGift() {
   var gift = document.createElement('div');
   gift.className = 'gift';
   gift.setAttribute('aria-hidden', 'true');
-  gift.textContent = '🎁';
+  var img = document.createElement('img');
+  img.src = 'gift.png';
+  img.alt = '';
+  img.setAttribute('aria-hidden', 'true');
+  gift.appendChild(img);
   // Math.random выбирает горизонталь, чтобы подарок падал не всегда в одном месте
   gift.style.left = 15 + Math.random() * 70 + '%';
   document.body.appendChild(gift);

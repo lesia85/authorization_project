@@ -1,5 +1,7 @@
 // падающий подарок, появляется после нажатия на помощь
 import { useState } from 'react';
+// import giftUrl подставляет адрес картинки после сборки, чтобы тег img мог ее показать
+import giftUrl from '../assets/gift.png';
 
 function prefersLessMotion(): boolean {
   // matchMedia проверяет, включил ли человек в системе меньше анимации
@@ -25,7 +27,7 @@ export function Gift(props: { onDone: () => void }) {
       // onAnimationEnd вызывается, когда подарок долетел вниз, после этого элемент убирается
       onAnimationEnd={props.onDone}
     >
-      🎁
+      <img src={giftUrl} alt="" aria-hidden="true" />
     </div>
   );
 }
