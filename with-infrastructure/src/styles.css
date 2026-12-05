@@ -159,6 +159,45 @@ button {
   margin-bottom: 6px;
 }
 
+/* строка с маскотом и заголовком формы входа */
+.card__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.card__heading .card__title {
+  margin-bottom: 0;
+}
+
+.mascot {
+  width: 52px;
+  height: 52px;
+  display: block;
+  flex-shrink: 0;
+  /* mascot-in один раз чуть поднимает маскот при появлении карточки */
+  animation: mascot-in 0.7s ease-out 1;
+}
+
+.mascot:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes mascot-in {
+  0% {
+    transform: translateY(-8px);
+  }
+  55% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
 #login-title,
 #login-card > .card__subtitle {
   text-align: center;
@@ -509,6 +548,11 @@ a.btn--primary {
     flex: 1 1 0;
     width: auto;
   }
+
+  .card__heading {
+    flex-direction: row;
+    gap: 12px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -596,5 +640,11 @@ a.btn--primary {
   .sky,
   .gift {
     display: none;
+  }
+
+  .mascot,
+  .mascot:hover {
+    animation: none;
+    transform: none;
   }
 }

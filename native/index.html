@@ -21,7 +21,11 @@
 
       <main class="main" id="main">
         <section class="card" id="login-card" aria-labelledby="login-title">
-          <h1 class="card__title" id="login-title">Вход в аккаунт</h1>
+          <div class="card__heading">
+            <!-- картинка декоративная, поэтому alt пустой, а aria-hidden скрывает ее от скринридера -->
+            <img class="mascot" src="deer.png" width="52" height="52" alt="" aria-hidden="true" />
+            <h1 class="card__title" id="login-title">Вход в аккаунт</h1>
+          </div>
           <p class="card__subtitle">Введите почту и пароль</p>
 
           <!-- novalidate отключает встроенную проверку браузера, чтобы сработала своя -->

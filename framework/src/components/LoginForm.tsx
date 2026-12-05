@@ -8,6 +8,8 @@ import { Checkbox } from './Checkbox';
 import { PasswordField } from './PasswordField';
 import { SocialButtons } from './SocialButtons';
 import { TextField } from './TextField';
+// import deerUrl подставляет адрес картинки после сборки, чтобы тег img мог ее показать
+import deerUrl from '../assets/deer.png';
 
 export function LoginForm(props: { initialEmail: string; onSuccess: () => void }) {
   // useState хранит текст полей, ошибки и состояние галочки между отрисовками
@@ -110,9 +112,13 @@ export function LoginForm(props: { initialEmail: string; onSuccess: () => void }
         }
       }}
     >
-      <h1 className="card__title" id="login-title">
-        Вход в аккаунт
-      </h1>
+      <div className="card__heading">
+        {/* картинка декоративная, поэтому alt пустой, а aria-hidden скрывает ее от скринридера */}
+        <img className="mascot" src={deerUrl} width={52} height={52} alt="" aria-hidden="true" />
+        <h1 className="card__title" id="login-title">
+          Вход в аккаунт
+        </h1>
+      </div>
       <p className="card__subtitle">Введите почту и пароль</p>
 
       <form
